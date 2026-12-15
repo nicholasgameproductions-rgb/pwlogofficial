@@ -1,17 +1,15 @@
-# PwLog 1.1 (redacted authentication activity)
+# PwLog — security notice
 
-This plugin logs only authentication command types and timestamps, with usernames,
-UUIDs and IPs. **It never captures, prints, or writes plaintext passwords.**
+**Do not deploy this version.** The current Java source includes a logging path that writes a password value into a record alongside player information. The previous README's claim that passwords are never recorded is therefore incorrect.
 
-## Build the JAR
-1. Upload these files to the root of a GitHub repository (including `.github/workflows/build.yml`).
-2. Open **Actions** > **Build PwLog** > **Run workflow**.
-3. After the run succeeds, download the **PwLog** artifact from the workflow run; unzip to get `PwLog.jar`.
-4. Install the JAR into the `plugins/` folder of a Paper 1.21.1 server (Java 21) and restart.
+Authentication credentials must not be collected or stored by an audit plugin.
 
-## Commands
-- `/pwlog` or `/pwlog 2` — today's activity, paginated.
-- `/pwlog search login` — filter today's entries.
-- `/pwlog clear` — delete today's log.
+If this version has been installed on a server, disable it, restrict access to existing logs, investigate exposure and notify affected users so they can reset potentially compromised credentials (including reused passwords). Follow applicable incident-response and retention requirements when disposing of sensitive records.
 
-Permission: `pwlog.view` (operators by default).
+## Requirements for a safe replacement
+
+Record only non-sensitive authentication events, remove all credential collection, minimize personal data, and verify redaction with synthetic inputs before release. Access controls and a documented retention policy are required.
+
+The repository also needs a build and plugin-entry-point review before it can be considered a supported Paper plugin.
+
+This notice supersedes the previous installation and command instructions.
